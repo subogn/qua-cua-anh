@@ -1,0 +1,1447 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dũng ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* ===== NỀN ===== */
+
+.birthday {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 50% 40%, #566b96, transparent 65%),
+        linear-gradient(135deg, #172c4e, #39446e, #68476c);
+}
+
+.birthday::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #f6a6c8;
+    filter: blur(120px);
+    opacity: .18;
+    border-radius: 50%;
+}
+
+/* ===== SAO ===== */
+
+.star {
+    position: absolute;
+    color: #ffe9c7;
+    animation: sparkle 2s infinite alternate;
+}
+
+.s1 { top: 12%; left: 15%; font-size: 25px; }
+.s2 { top: 25%; right: 15%; font-size: 20px; }
+.s3 { bottom: 18%; left: 18%; font-size: 22px; }
+.s4 { bottom: 22%; right: 19%; font-size: 27px; }
+.s5 { top: 48%; left: 8%; font-size: 16px; }
+.s6 { top: 55%; right: 8%; font-size: 16px; }
+
+/* =================================
+   LỊCH THÁNG 12/2026
+================================= */
+
+.calendar-intro {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #17274622;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.calendar-intro.hide {
+    opacity: 0;
+    transform: scale(1.12);
+    pointer-events: none;
+}
+
+.calendar-paper {
+    width: min(370px, 90vw);
+    padding: 30px 28px;
+    background: #fff9f2;
+    border-radius: 9px;
+    color: #55506a;
+    box-shadow: 0 20px 60px #0005;
+    transform: rotate(-2deg);
+    animation: calendarAppear 1.2s ease forwards;
+    position: relative;
+}
+
+.calendar-paper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 5px;
+    background: #e9b3c8;
+    border-radius: 0 0 5px 5px;
+}
+
+.calendar-heading {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.calendar-heading small {
+    color: #c47d99;
+    letter-spacing: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.calendar-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #465476;
+    margin-top: 8px;
+}
+
+.calendar-heading p {
+    font-size: 12px;
+    color: #b68b9c;
+    margin-top: 5px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 9px 3px;
+    text-align: center;
+}
+
+.calendar-grid div {
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+}
+
+.calendar-grid .weekday {
+    color: #c47d99;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.calendar-grid .date {
+    color: #62647b;
+}
+
+/* NGÀY 14 */
+
+.calendar-grid .special-date {
+    position: relative;
+    color: #d94f7e;
+    font-weight: 800;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+}
+
+.hand-circle {
+    position: absolute;
+    width: 145%;
+    height: 145%;
+    top: -22%;
+    left: -22%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hand-circle path {
+    fill: none;
+    stroke: #e84b65;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+
+    animation: drawCircle 3.5s ease-in-out forwards;
+}
+
+.calendar-line {
+    width: 45px;
+    height: 2px;
+    background: #e8a5bb;
+    margin: 20px auto 14px;
+}
+
+.calendar-note {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #c16e91;
+}
+
+/* =================================
+   NỘI DUNG BÁNH KEM
+================================= */
+
+.content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#cakeScreen {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px) scale(.95);
+    transition: opacity 1.3s ease, transform 1.3s ease;
+}
+
+#cakeScreen.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.eyebrow {
+    color: #ffd0e4;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+}
+
+h1 {
+    color: #fff1f6;
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 14px;
+}
+
+.message {
+    color: #e8eafa;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   BÁNH KEM
+================================= */
+
+.cake-area {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin-bottom: 10px;
+    animation: cakeFloat 3s ease-in-out infinite;
+    transition: .8s;
+}
+
+.cake-shadow {
+    position: absolute;
+    width: 230px;
+    height: 25px;
+    background: #090f2b55;
+    filter: blur(12px);
+    border-radius: 50%;
+    bottom: 15px;
+    left: 35px;
+}
+
+.cake-base {
+    position: absolute;
+    width: 250px;
+    height: 34px;
+    bottom: 25px;
+    left: 25px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ffe3ed, #df91b4);
+    border: 3px solid #fff0f5;
+    box-shadow: 0 8px 15px #0003;
+}
+
+.cake-bottom {
+    position: absolute;
+    width: 220px;
+    height: 85px;
+    bottom: 48px;
+    left: 40px;
+    background: linear-gradient(90deg, #f6a7c4, #ffe1eb, #f39bbd);
+    border: 3px solid #fff1f6;
+    border-radius: 12px 12px 20px 20px;
+    box-shadow: inset -12px 0 15px #d96b9c33;
+}
+
+.cream-drip {
+    position: absolute;
+    top: -10px;
+    left: -2px;
+    width: 100%;
+    height: 35px;
+    background: #fff3f6;
+    border-radius: 50% 50% 12px 12px;
+}
+
+.cream-drip::before {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 35px;
+    background: #fff3f6;
+    left: 40px;
+    top: 12px;
+    border-radius: 0 0 15px 15px;
+}
+
+.cream-drip::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 28px;
+    background: #fff3f6;
+    right: 45px;
+    top: 15px;
+    border-radius: 0 0 15px 15px;
+}
+
+.cake-top {
+    position: absolute;
+    width: 165px;
+    height: 65px;
+    bottom: 128px;
+    left: 67px;
+    background: linear-gradient(90deg, #ffc5d9, #fff0f4, #f5b2cb);
+    border: 3px solid #fff3f7;
+    border-radius: 50% 50% 12px 12px;
+    box-shadow: inset -8px -5px 12px #d77a9c30;
+}
+
+.top-cream {
+    position: absolute;
+    width: 100%;
+    height: 25px;
+    top: -5px;
+    left: 0;
+    background: #fff7f8;
+    border-radius: 50%;
+}
+
+/* DÂU */
+
+.strawberry {
+    position: absolute;
+    z-index: 3;
+    bottom: 170px;
+    width: 25px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff708d, #dc355e);
+    border-radius: 50% 50% 55% 55%;
+    clip-path: polygon(50% 100%, 0 30%, 10% 0, 90% 0, 100% 30%);
+}
+
+.strawberry::before {
+    content: "✦";
+    color: #ffe6a8;
+    font-size: 10px;
+    position: absolute;
+    top: 8px;
+    left: 7px;
+}
+
+.berry1 { left: 95px; transform: rotate(-15deg); }
+.berry2 { right: 95px; transform: rotate(15deg); }
+
+/* KẸO */
+
+.candy {
+    position: absolute;
+    z-index: 3;
+    bottom: 100px;
+    width: 13px;
+    height: 13px;
+    background: #f8d68d;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #fff4c5;
+}
+
+.c1 { left: 75px; }
+.c2 { left: 120px; }
+.c3 { right: 75px; }
+.c4 { right: 120px; }
+
+/* NẾN */
+
+.candle {
+    position: absolute;
+    z-index: 5;
+    width: 13px;
+    height: 65px;
+    bottom: 180px;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        135deg,
+        #a5d9f1 0px,
+        #a5d9f1 8px,
+        #ffffff 8px,
+        #ffffff 15px
+    );
+    box-shadow: 0 0 5px #ffffff55;
+}
+
+.candle1 { left: 105px; }
+.candle2 { left: 143px; height: 78px; }
+.candle3 { right: 105px; }
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #fff6a6 0%,
+        #ffb52e 50%,
+        #ff7535 100%
+    );
+    border-radius: 50% 50% 40% 40%;
+    top: -28px;
+    left: -2px;
+    transform-origin: bottom center;
+    animation: flameMove .6s infinite alternate;
+    box-shadow: 0 0 15px #ffbc48;
+}
+
+.flame.off {
+    display: none;
+}
+
+.wick {
+    position: absolute;
+    width: 2px;
+    height: 6px;
+    background: #50352e;
+    top: -5px;
+    left: 5px;
+}
+
+/* =================================
+   NÚT
+================================= */
+
+.button {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #79465e;
+    background: linear-gradient(135deg, #ffd0e4, #f5a4c8);
+    box-shadow: 0 8px 25px #f3a6ca55;
+    cursor: pointer;
+    transition: .3s;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 12px 30px #f3a6ca88;
+}
+
+#blowButton {
+    display: none;
+}
+
+/* =================================
+   PHÁO HOA
+================================= */
+
+.firework {
+    position: absolute;
+    z-index: 30;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: explode 1.3s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0);
+    }
+}
+
+/* =================================
+   THIỆP SINH NHẬT
+================================= */
+
+.card {
+    display: none;
+    width: min(480px, 90vw);
+    padding: 38px 30px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #fff7fa, #ffe1ec);
+    box-shadow: 0 20px 70px #0004;
+    color: #79536a;
+    animation: cardAppear 1.2s ease forwards;
+    position: relative;
+}
+
+.card h2 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: #d46f98;
+    margin-bottom: 20px;
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.card .signature {
+    margin-top: 22px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #c45e88;
+    font-size: 18px;
+}
+
+.footer {
+    color: #dce2f6;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+/* =================================
+   ANIMATION
+================================= */
+
+@keyframes sparkle {
+    from { opacity: .3; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes cakeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes flameMove {
+    from { transform: rotate(-8deg) scale(.95); }
+    to { transform: rotate(8deg) scale(1.08); }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes calendarAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-2deg);
+    }
+}
+
+/* NÉT BÚT VẼ VÒNG TRÒN */
+
+@keyframes drawCircle {
+    0% {
+        stroke-dashoffset: 300;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media(max-width: 500px) {
+
+    .cake-area {
+        transform: scale(.85);
+        margin-top: -15px;
+        margin-bottom: -5px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    .calendar-paper {
+        padding: 25px 20px;
+    }
+
+    .calendar-grid {
+        gap: 7px 2px;
+    }
+
+    .calendar-grid div {
+        height: 32px;
+    }
+
+    .card {
+        padding: 32px 23px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+}
+
+
+/* =================================
+   PHONG BÌ ĐIỀU ƯỚC
+================================= */
+#wishLetterScreen {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    right: clamp(14px, 4vw, 58px);
+    bottom: 24px;
+    width: min(350px, calc(100vw - 28px));
+    padding: 16px 14px 12px;
+    border: 1px solid #ffffff35;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #26385eed, #68476ced);
+    box-shadow: 0 16px 45px #080e2c66;
+    text-align: center;
+    opacity: 0;
+    color: #fff;
+}
+#wishLetterScreen.show {
+    display: block;
+    animation: letterSceneIn .8s ease forwards;
+}
+.letter-title {
+    color: #fff1f6;
+    font: 600 clamp(23px, 4vw, 32px) Georgia, serif;
+    margin-bottom: 10px;
+}
+.letter-subtitle {
+    color: #e8eafa;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+.envelope-wrap {
+    position: relative;
+    width: min(270px, 78vw);
+    height: 225px;
+    margin: 8px auto 24px;
+    perspective: 900px;
+}
+.envelope {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 126px;
+    border-radius: 8px 8px 15px 15px;
+    background: linear-gradient(145deg, #f7b8ce, #e78eaf);
+    box-shadow: 0 18px 35px #080e2c66;
+    z-index: 3;
+}
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(32deg, transparent 49%, #f9d1df 50%) left,
+                linear-gradient(-32deg, transparent 49%, #f3c1d3 50%) right;
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+    border-radius: 0 0 14px 14px;
+}
+.envelope-flap {
+    position: absolute;
+    left: 0;
+    top: 75px;
+    width: 100%;
+    height: 90px;
+    background: #ffdce8;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    z-index: 5;
+    transition: transform .9s ease, z-index .1s .45s;
+}
+.envelope-seal {
+    position: absolute;
+    z-index: 6;
+    left: 50%;
+    top: 132px;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #c85e88;
+    color: #fff4f8;
+    box-shadow: 0 3px 10px #9e426755;
+    font-size: 17px;
+}
+.letter-paper {
+    position: absolute;
+    z-index: 2;
+    left: 7%;
+    bottom: 18px;
+    width: 86%;
+    min-height: 185px;
+    padding: 20px 17px;
+    border-radius: 7px;
+    background: linear-gradient(#fffdf8, #fff4e9);
+    color: #76566a;
+    box-shadow: 0 5px 18px #0002;
+    transform: translateY(0);
+    transition: transform 1.2s cubic-bezier(.2,.75,.25,1);
+}
+.letter-paper p {
+    font: italic 15px/1.4 "Segoe UI", Arial, sans-serif;
+    margin-bottom: 12px;
+}
+.letter-paper textarea {
+    display: block;
+    width: 100%;
+    height: 95px;
+    resize: none;
+    border: 1px dashed #d99ab1;
+    border-radius: 7px;
+    padding: 10px;
+    outline: none;
+    background: #fffaf7;
+    color: #65475b;
+    font: 14px/1.6 "Segoe UI", Arial, sans-serif;
+}
+.letter-paper textarea:focus {
+    border-color: #c45e88;
+    box-shadow: 0 0 0 3px #eab2c733;
+}
+.envelope-wrap.opening .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+.envelope-wrap.opening .letter-paper {
+    transform: translateY(-92px);
+    transition-delay: .35s;
+}
+.envelope-wrap.sealing .letter-paper {
+    transform: translateY(15px) scale(.82);
+    opacity: 0;
+    transition: transform 1s ease, opacity .8s ease;
+}
+.envelope-wrap.sealing .envelope-flap {
+    transform: rotateX(0);
+    z-index: 5;
+}
+.envelope-wrap.flying {
+    animation: envelopeFly 2.2s ease-in forwards;
+}
+.wish-actions {
+    min-height: 54px;
+}
+.wish-hint {
+    color: #f8dce8;
+    font-size: 13px;
+    margin-top: 13px;
+    min-height: 22px;
+}
+#sendWishButton, #againWishButton { display: none; }
+.sky-star {
+    display: none;
+    position: absolute;
+    z-index: 15;
+    top: 13%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff1b8;
+    font-size: 55px;
+    text-shadow: 0 0 12px #fff2a6, 0 0 35px #ffe28a;
+}
+.sky-star.twinkle {
+    display: block;
+    animation: starTwinkle 1s ease-in-out infinite alternate;
+}
+.wish-done {
+    display: none;
+    color: #fff3f8;
+    font: italic 16px/1.6 "Segoe UI", Arial, sans-serif;
+    text-shadow: 0 2px 12px #0004;
+    margin-top: 10px;
+}
+@keyframes letterSceneIn {
+    from { opacity: 0; transform: translateY(25px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes envelopeFly {
+    0% { transform: translate(0,0) scale(1) rotate(0); opacity: 1; }
+    45% { transform: translate(35px,-90px) scale(.75) rotate(8deg); opacity: 1; }
+    100% { transform: translate(0,-65vh) scale(.12) rotate(18deg); opacity: 0; }
+}
+@keyframes starTwinkle {
+    from { opacity: .65; transform: translateX(-50%) scale(.85); }
+    to { opacity: 1; transform: translateX(-50%) scale(1.18); }
+}
+@media(max-width:500px) {
+    .envelope-wrap { transform: scale(.9); margin-top: -2px; margin-bottom: 8px; }
+    .letter-paper textarea { height: 88px; }
+}
+
+
+@media (max-width: 700px) {
+    #wishLetterScreen {
+        right: 50%;
+        bottom: 10px;
+        transform: translateX(50%);
+        width: min(335px, calc(100vw - 20px));
+        padding: 10px 10px 8px;
+    }
+    .envelope-wrap { width: min(240px, 72vw); height: 165px; margin: 4px auto 7px; }
+    .envelope { height: 108px; }
+    .envelope-flap { top: 56px; height: 66px; }
+    .envelope-seal { top: 113px; }
+    .letter-paper { min-height: 140px; padding: 11px; }
+    .letter-paper textarea { height: 72px; }
+    .envelope-wrap.opening .letter-paper { transform: translateY(-76px); }
+}
+
+
+/* Lớp phủ nằm giữa màn hình, phía trên bánh kem */
+#wishLetterScreen {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    padding: 15px !important;
+    background: rgba(12, 20, 45, 0.22) !important;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    text-align: center;
+}
+
+/* Cửa sổ phong thư trong suốt */
+#wishLetterScreen.show {
+    display: flex !important;
+}
+
+/* Khung phong thư */
+.wish-modal {
+    width: min(390px, 92vw);
+    padding: 18px 16px;
+    border-radius: 20px;
+    background: rgba(45, 55, 88, 0.78);
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    position: relative;
+    text-align: center;
+}
+
+/* Sửa lỗi chữ bị thưa, lỗi dấu tiếng Việt */
+#wishLetterScreen,
+#wishLetterScreen * {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    font-kerning: normal;
+    text-transform: none;
+}
+
+
+/* Tối ưu cho điện thoại */
+@media screen and (max-width: 600px) {
+    body {
+        overflow-x: hidden;
+        min-height: 100dvh;
+    }
+
+    #wishLetterScreen {
+        position: fixed !important;
+        inset: 0 !important;
+        padding:
+            max(12px, env(safe-area-inset-top))
+            12px
+            max(12px, env(safe-area-inset-bottom)) !important;
+        box-sizing: border-box;
+    }
+
+    .wish-modal {
+        width: min(100%, 360px);
+        max-height: 85dvh;
+        overflow-y: auto;
+        padding: 16px 13px;
+        box-sizing: border-box;
+        border-radius: 20px;
+    }
+
+    .letter-title {
+        font-size: clamp(19px, 5vw, 23px);
+        line-height: 1.4;
+        letter-spacing: normal !important;
+    }
+
+    .letter-subtitle {
+        font-size: 14px;
+        line-height: 1.6;
+        letter-spacing: normal !important;
+    }
+
+    .envelope-wrap {
+        width: min(245px, 75vw);
+        margin: 8px auto;
+    }
+
+    .letter-paper textarea {
+        width: 100%;
+        min-height: 90px;
+        font-size: 16px;
+        line-height: 1.5;
+        box-sizing: border-box;
+        letter-spacing: normal;
+    }
+
+    #wishLetterScreen button {
+        min-height: 46px;
+        padding: 10px 18px;
+        font-size: 15px;
+        border-radius: 25px;
+    }
+}
+
+/* Điện thoại màn hình nhỏ */
+@media screen and (max-width: 380px) {
+    .wish-modal {
+        padding: 12px 10px;
+    }
+
+    .letter-title {
+        font-size: 19px;
+    }
+
+    .envelope-wrap {
+        width: 210px;
+    }
+}
+
+
+\n</style>
+</head>
+
+<body>
+
+<section class="birthday">
+
+    <!-- SAO -->
+
+    <div class="star s1">✦</div>
+    <div class="star s2">✧</div>
+    <div class="star s3">✦</div>
+    <div class="star s4">✧</div>
+    <div class="star s5">✧</div>
+    <div class="star s6">✦</div>
+
+    <!-- LỊCH THÁNG 12 -->
+
+    <div class="calendar-intro" id="calendarIntro">
+
+        <div class="calendar-paper">
+
+            <div class="calendar-heading">
+                <small>MỘT NGÀY ĐẶC BIỆT</small>
+                <h2>Tháng 12</h2>
+                <p>2026 · Những ngày cuối năm</p>
+            </div>
+
+            <div class="calendar-grid">
+
+                <div class="weekday">T2</div>
+                <div class="weekday">T3</div>
+                <div class="weekday">T4</div>
+                <div class="weekday">T5</div>
+                <div class="weekday">T6</div>
+                <div class="weekday">T7</div>
+                <div class="weekday">CN</div>
+
+                <div></div>
+                <div class="date">1</div>
+                <div class="date">2</div>
+                <div class="date">3</div>
+                <div class="date">4</div>
+                <div class="date">5</div>
+                <div class="date">6</div>
+
+                <div class="date">7</div>
+                <div class="date">8</div>
+                <div class="date">9</div>
+                <div class="date">10</div>
+                <div class="date">11</div>
+                <div class="date">12</div>
+                <div class="date">13</div>
+
+                <!-- NGÀY 14 ĐƯỢC KHOANH BẰNG NÉT BÚT -->
+
+                <div class="special-date">
+                    <span>14</span>
+
+                    <svg class="hand-circle" viewBox="0 0 100 100">
+                        <path d="
+                            M 51 7
+                            C 76 5, 94 22, 93 49
+                            C 92 76, 75 94, 49 93
+                            C 23 93, 6 76, 7 49
+                            C 7 23, 25 8, 51 7 Z
+                        "/>
+                    </svg>
+                </div>
+
+                <div class="date">15</div>
+                <div class="date">16</div>
+                <div class="date">17</div>
+                <div class="date">18</div>
+                <div class="date">19</div>
+                <div class="date">20</div>
+
+                <div class="date">21</div>
+                <div class="date">22</div>
+                <div class="date">23</div>
+                <div class="date">24</div>
+                <div class="date">25</div>
+                <div class="date">26</div>
+                <div class="date">27</div>
+
+                <div class="date">28</div>
+                <div class="date">29</div>
+                <div class="date">30</div>
+                <div class="date">31</div>
+
+            </div>
+
+            <div class="calendar-line"></div>
+
+            <div class="calendar-note">
+                Ngày đặc biệt của anh.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BÁNH KEM -->
+
+    <div class="content" id="cakeScreen">
+
+        <div class="eyebrow">HÔM NAY LÀ NGÀY CỦA ANH</div>
+
+        <h1>Happy Birthday ♡</h1>
+
+        <p class="message">
+            Một chiếc bánh dành riêng cho anh.
+            <br>
+            Hãy nhắm mắt và ước một điều nhé!
+        </p>
+
+        <div class="cake-area" id="cake">
+
+            <div class="cake-shadow"></div>
+            <div class="cake-base"></div>
+
+            <div class="cake-bottom">
+                <div class="cream-drip"></div>
+            </div>
+
+            <div class="cake-top">
+                <div class="top-cream"></div>
+            </div>
+
+            <div class="strawberry berry1"></div>
+            <div class="strawberry berry2"></div>
+
+            <div class="candy c1"></div>
+            <div class="candy c2"></div>
+            <div class="candy c3"></div>
+            <div class="candy c4"></div>
+
+            <div class="candle candle1">
+                <div class="wick"></div>
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle candle2">
+                <div class="wick"></div>
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle candle3">
+                <div class="wick"></div>
+                <div class="flame"></div>
+            </div>
+
+        </div>
+
+        <button class="button" id="wishButton" onclick="makeWish()">
+            Anh sẽ ước một điều thật đẹp ♡
+        </button>
+
+        <button class="button" id="blowButton" onclick="blowCandles()">
+            Thổi nến thôi!
+        </button>
+
+        <p class="footer">
+            HÃY ƯỚC MỘT ĐIỀU THẬT ĐẸP NHÉ
+        </p>
+
+    </div>
+
+    <!-- THIỆP SINH NHẬT -->
+
+    <div class="card" id="birthdayCard">
+
+        <h2>Chúc mừng sinh nhật anh!</h2>
+
+        <p id="cardMessage">Chúc anh tuổi mới thật nhiều niềm vui,
+luôn mạnh khỏe, bình an và gặp thật nhiều điều tốt đẹp.
+
+Mong rằng những điều anh ấp ủ
+sẽ từng bước trở thành hiện thực.
+
+Và mong mỗi ngày của anh
+đều có thật nhiều lý do để mỉm cười.
+
+Cảm ơn anh vì đã xuất hiện
+và cùng em tạo nên những ngày thật đẹp.</p>
+
+        <div class="signature">
+            Yêu anh, ♡
+        </div>
+
+    </div>
+
+
+    <!-- PHONG BÌ ĐIỀU ƯỚC -->
+    <div id="wishLetterScreen">
+        <div class="sky-star" id="wishStar">✦</div>
+        <h2 class="letter-title">Một điều ước dành cho anh ♡</h2>
+        <p class="letter-subtitle" id="letterSubtitle">
+            Có một lá thư nhỏ đang chờ anh.<br>
+            Hãy viết điều anh mong ước cho tuổi mới nhé!
+        </p>
+
+        <div class="envelope-wrap" id="envelopeWrap">
+            <div class="letter-paper" id="letterPaper">
+                <p>Gửi vũ trụ một điều ước...</p>
+                <textarea id="wishText" maxlength="500"
+                    placeholder="Điều ước của anh là..."></textarea>
+            </div>
+            <div class="envelope"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">♡</div>
+        </div>
+
+        <div class="wish-actions">
+            <button class="button" id="sendWishButton" onclick="sendWish()">
+                Gửi điều ước ♡
+            </button>
+            <button class="button" id="againWishButton" onclick="reopenWish()">
+                Viết lại điều ước
+            </button>
+        </div>
+        <p class="wish-hint" id="wishHint">Lá thư này chỉ dành riêng cho anh.</p>
+        <p class="wish-done" id="wishDone">
+            Điều ước của anh đã được gửi đến một vì sao ♡<br>
+            Mong rằng một ngày thật đẹp, điều ước ấy sẽ thành hiện thực.
+        </p>
+    </div>
+
+</section>
+
+<script>
+
+/* =================================
+   BƯỚC 0: LỊCH SANG BÁNH KEM
+================================= */
+
+window.addEventListener("load", function() {
+
+    // Chờ nét bút khoanh ngày 14 vẽ xong
+    // và giữ lịch thêm một chút
+
+    setTimeout(() => {
+
+        document.getElementById("calendarIntro")
+            .classList.add("hide");
+
+        // Bánh kem xuất hiện sau khi lịch mờ đi
+
+        setTimeout(() => {
+
+            document.getElementById("calendarIntro").style.display = "none";
+
+            document.getElementById("cakeScreen")
+                .classList.add("show");
+
+        }, 1200);
+
+    }, 5000);
+
+});
+
+
+/* =================================
+   BƯỚC 1: ĐÃ ƯỚC XONG
+================================= */
+
+function makeWish() {
+    document.getElementById("wishButton").style.display = "none";
+
+    const screen = document.getElementById("wishLetterScreen");
+    screen.classList.add("show");
+    document.getElementById("letterSubtitle").textContent =
+        "Phong thư nhỏ dành riêng cho anh. Hãy viết điều ước nhé!";
+
+    // Phong bì mở ra cạnh bánh kem khi anh đang ước.
+    setTimeout(() => {
+        document.getElementById("envelopeWrap").classList.add("opening");
+        document.getElementById("sendWishButton").style.display = "inline-block";
+        document.getElementById("wishText").focus({ preventScroll: true });
+    }, 500);
+
+    document.querySelector(".message").innerHTML =
+        "Hãy viết điều ước của anh vào lá thư nhỏ nhé ♡";
+}
+
+
+/* =================================
+   BƯỚC 2: THỔI NẾN
+================================= */
+
+function blowCandles() {
+
+    document.querySelectorAll(".flame").forEach(flame => {
+        flame.classList.add("off");
+    });
+
+    document.getElementById("blowButton").style.display = "none";
+
+    document.querySelector(".eyebrow").innerText =
+        "ĐIỀU ƯỚC CỦA ANH ĐANG ĐƯỢC GỬI ĐI";
+
+    document.querySelector(".message").innerHTML =
+        "Điều ước đã được gửi đi... ♡";
+
+    launchFireworks();
+
+    // Bánh biến mất, thiệp xuất hiện
+
+    setTimeout(() => {
+
+        const cakeScreen = document.getElementById("cakeScreen");
+
+        cakeScreen.style.transition = "1s";
+        cakeScreen.style.opacity = "0";
+        cakeScreen.style.transform = "scale(.7)";
+
+        setTimeout(() => {
+
+            cakeScreen.style.display = "none";
+
+            document.getElementById("birthdayCard").style.display = "block";
+
+            launchFireworks();
+
+            // Giữ thiệp sinh nhật trên màn hình sau khi thổi nến.
+
+        }, 1000);
+
+    }, 2500);
+
+}
+
+
+/* =================================
+   BƯỚC 3: PHÁO HOA
+================================= */
+
+function launchFireworks() {
+
+    const colors = [
+        "#ffb4d2",
+        "#ffe59a",
+        "#a7e7ff",
+        "#ffffff",
+        "#d7b7ff",
+        "#ff8c9e"
+    ];
+
+    for (let burst = 0; burst < 9; burst++) {
+
+        setTimeout(() => {
+
+            const centerX = Math.random() * window.innerWidth;
+            const centerY = Math.random() * window.innerHeight * 0.65;
+
+            for (let i = 0; i < 32; i++) {
+
+                const particle = document.createElement("div");
+
+                particle.className = "firework";
+
+                const angle = (Math.PI * 2 * i) / 32;
+                const distance = 65 + Math.random() * 100;
+
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+
+                particle.style.left = centerX + "px";
+                particle.style.top = centerY + "px";
+
+                particle.style.setProperty("--x", x + "px");
+                particle.style.setProperty("--y", y + "px");
+
+                particle.style.background =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                particle.style.boxShadow =
+                    "0 0 8px " + particle.style.background;
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 1400);
+
+            }
+
+        }, burst * 180);
+
+    }
+
+}
+
+
+/* =================================
+   BƯỚC 4: PHONG BÌ VÀ ĐIỀU ƯỚC
+================================= */
+function showWishLetter() {
+    const screen = document.getElementById("wishLetterScreen");
+    const wrap = document.getElementById("envelopeWrap");
+    screen.classList.add("show");
+
+    // Phong bì mở ra, tờ giấy tự trượt lên
+    setTimeout(() => {
+        wrap.classList.add("opening");
+        document.getElementById("sendWishButton").style.display = "inline-block";
+        document.getElementById("wishText").focus({ preventScroll: true });
+    }, 700);
+}
+
+function sendWish() {
+    const input = document.getElementById("wishText");
+    const wish = input.value.trim();
+    const hint = document.getElementById("wishHint");
+
+    if (!wish) {
+        hint.textContent = "Anh viết điều ước vào lá thư trước nhé ♡";
+        input.focus();
+        return;
+    }
+
+    // Chưa gửi email ở phiên bản này; giữ nội dung trên trang để tạo hiệu ứng gửi thư
+    document.getElementById("sendWishButton").style.display = "none";
+    document.getElementById("againWishButton").style.display = "none";
+    document.getElementById("letterSubtitle").textContent =
+        "Lá thư đang được gấp lại và gửi đi...";
+    hint.textContent = "Một điều ước nhỏ đang bay đến vì sao ♡";
+
+    const wrap = document.getElementById("envelopeWrap");
+    wrap.classList.remove("opening");
+    wrap.classList.add("sealing");
+
+    setTimeout(() => {
+        wrap.classList.add("flying");
+    }, 1050);
+
+    setTimeout(() => {
+        wrap.style.display = "none";
+        document.getElementById("wishStar").classList.add("twinkle");
+        document.getElementById("letterSubtitle").style.display = "none";
+        hint.style.display = "none";
+        document.getElementById("wishDone").style.display = "block";
+        launchFireworks();
+
+        document.getElementById("blowButton").style.display = "inline-block";
+        document.querySelector(".message").innerHTML =
+            "Điều ước đã được gửi lên vì sao ♡<br>Giờ thì thổi nến thôi!";
+    }, 3100);
+}
+
+function reopenWish() {
+    const wrap = document.getElementById("envelopeWrap");
+    wrap.style.display = "block";
+    wrap.classList.remove("sealing", "flying");
+    void wrap.offsetWidth;
+    wrap.classList.add("opening");
+    document.getElementById("wishText").focus();
+    document.getElementById("sendWishButton").style.display = "inline-block";
+    document.getElementById("againWishButton").style.display = "none";
+    document.getElementById("wishDone").style.display = "none";
+    document.getElementById("wishStar").classList.remove("twinkle");
+    document.getElementById("letterSubtitle").style.display = "block";
+    document.getElementById("wishHint").style.display = "block";
+    document.getElementById("wishHint").textContent = "Anh có thể viết lại điều ước của mình.";
+}
+
+
+</script>
+
+</body>
+</html>

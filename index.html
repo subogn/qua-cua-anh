@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Một món quà dành cho anh</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* ===== MÀN HÌNH CHÍNH ===== */
+
+        .birthday-screen {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+
+            background:
+                radial-gradient(ellipse at 50% 40%, #596c9c 0%, transparent 60%),
+                linear-gradient(135deg, #192b4d, #303c68 55%, #60436c);
+        }
+
+        /* ÁNH SÁNG NỀN */
+
+        .birthday-screen::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #f7a8cd;
+            opacity: 0.15;
+            filter: blur(120px);
+            border-radius: 50%;
+            top: 20%;
+            left: 35%;
+        }
+
+        /* ===== NGÔI SAO ===== */
+
+        .star {
+            position: absolute;
+            color: #fff0c9;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .star-1 {
+            top: 13%;
+            left: 17%;
+            font-size: 25px;
+        }
+
+        .star-2 {
+            top: 22%;
+            right: 17%;
+            font-size: 19px;
+            animation-delay: 0.7s;
+        }
+
+        .star-3 {
+            bottom: 20%;
+            left: 20%;
+            font-size: 22px;
+            animation-delay: 1s;
+        }
+
+        .star-4 {
+            bottom: 16%;
+            right: 18%;
+            font-size: 27px;
+            animation-delay: 0.5s;
+        }
+
+        .star-5 {
+            top: 40%;
+            left: 8%;
+            font-size: 15px;
+            animation-delay: 1.2s;
+        }
+
+        .star-6 {
+            bottom: 38%;
+            right: 8%;
+            font-size: 16px;
+            animation-delay: 0.9s;
+        }
+
+        /* ===== BÓNG BAY ===== */
+
+        .balloon {
+            position: absolute;
+            width: 55px;
+            height: 70px;
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .balloon::before {
+            content: "";
+            position: absolute;
+            bottom: -7px;
+            left: 24px;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 8px solid currentColor;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            width: 1px;
+            height: 90px;
+            background: #ffffff70;
+            top: 70px;
+            left: 27px;
+        }
+
+        .balloon-1 {
+            background: #f3a6c6;
+            color: #f3a6c6;
+            top: 15%;
+            left: 10%;
+        }
+
+        .balloon-2 {
+            background: #91d5ec;
+            color: #91d5ec;
+            top: 18%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .balloon-3 {
+            background: #f4d18b;
+            color: #f4d18b;
+            bottom: 19%;
+            right: 12%;
+            animation-delay: 2s;
+        }
+
+        .balloon-4 {
+            background: #c3b4e9;
+            color: #c3b4e9;
+            bottom: 16%;
+            left: 9%;
+            animation-delay: 1.5s;
+            transform: scale(0.8);
+        }
+
+        /* ===== NỘI DUNG CHÍNH ===== */
+
+        .content {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .sub-title {
+            color: #f8c9df;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+        }
+
+        .main-title {
+            color: #fff1f6;
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px #f5b2d455;
+        }
+
+        .description {
+            color: #e8eafa;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        /* ===== HỘP QUÀ ===== */
+
+        .gift {
+            width: 220px;
+            height: 210px;
+            position: relative;
+            margin-bottom: 25px;
+            animation: gift-float 3s ease-in-out infinite;
+            filter: drop-shadow(0 20px 18px #080d2c55);
+        }
+
+        /* Thân hộp */
+
+        .gift-body {
+            position: absolute;
+            width: 174px;
+            height: 112px;
+            bottom: 5px;
+            left: 23px;
+
+            background: linear-gradient(
+                135deg,
+                #ffc9df,
+                #f58fb9 65%,
+                #df719f
+            );
+
+            border: 3px solid #fff0f6;
+            border-radius: 7px 7px 14px 14px;
+            box-shadow: inset -10px 0 15px #d85e9440;
+            overflow: hidden;
+        }
+
+        /* Ruy băng thân hộp */
+
+        .body-ribbon {
+            position: absolute;
+            width: 32px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+
+            background: linear-gradient(
+                90deg,
+                #72c5e8,
+                #c3f0ff,
+                #72c5e8
+            );
+        }
+
+        /* Nắp hộp */
+
+        .gift-lid {
+            position: absolute;
+            z-index: 3;
+            width: 202px;
+            height: 39px;
+            top: 72px;
+            left: 9px;
+
+            background: linear-gradient(
+                180deg,
+                #ffd0e3,
+                #f38fb7
+            );
+
+            border: 3px solid #fff0f6;
+            border-radius: 9px;
+            box-shadow: 0 5px 12px #0003;
+        }
+
+        /* Ruy băng trên nắp */
+
+        .lid-ribbon {
+            width: 32px;
+            height: 100%;
+            margin: auto;
+
+            background: linear-gradient(
+                90deg,
+                #72c5e8,
+                #c3f0ff,
+                #72c5e8
+            );
+        }
+
+        /* Nơ */
+
+        .gift-bow {
+            position: absolute;
+            z-index: 5;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 125px;
+            height: 65px;
+        }
+
+        .bow-left,
+        .bow-right {
+            position: absolute;
+            width: 62px;
+            height: 49px;
+
+            background: linear-gradient(
+                135deg,
+                #c5f1ff,
+                #76cbe9
+            );
+
+            border: 3px solid #e5faff;
+            box-shadow: inset 0 -5px 8px #54b3d555;
+        }
+
+        .bow-left {
+            left: 2px;
+            top: 8px;
+            border-radius: 75% 20% 65% 30%;
+            transform: rotate(20deg);
+        }
+
+        .bow-right {
+            right: 2px;
+            top: 8px;
+            border-radius: 20% 75% 30% 65%;
+            transform: rotate(-20deg);
+        }
+
+        /* Tâm nơ */
+
+        .bow-knot {
+            position: absolute;
+            z-index: 6;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            left: 50%;
+            top: 23px;
+            transform: translateX(-50%);
+
+            background: radial-gradient(
+                circle at 35% 30%,
+                #e3faff,
+                #78c9e8 75%
+            );
+
+            border: 3px solid #e9faff;
+            box-shadow: 0 3px 8px #368eae66;
+        }
+
+        /* Thẻ trái tim */
+
+        .gift-tag {
+            position: absolute;
+            z-index: 7;
+            right: 7px;
+            bottom: 17px;
+
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+
+            background: #fff1f6;
+            color: #e889b0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 19px;
+            box-shadow: 0 3px 8px #0002;
+        }
+
+        /* ===== NÚT MỞ QUÀ ===== */
+
+        .open-button {
+            border: none;
+            outline: none;
+            cursor: pointer;
+
+            padding: 16px 38px;
+            border-radius: 50px;
+
+            background: linear-gradient(
+                135deg,
+                #ffd0e4,
+                #f5a4c8
+            );
+
+            color: #79465e;
+            font-size: 16px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-weight: 600;
+
+            box-shadow: 0 8px 25px #f3a6ca55;
+            transition: all 0.3s ease;
+        }
+
+        .open-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px #f3a6ca88;
+        }
+
+        .footer-text {
+            margin-top: 28px;
+            color: #d8d8ed;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== CHUYỂN ĐỘNG ===== */
+
+        @keyframes gift-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -18px;
+            }
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* ===== ĐIỆN THOẠI ===== */
+
+        @media (max-width: 600px) {
+            .gift {
+                transform: scale(0.85);
+                margin-bottom: 15px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .balloon {
+                transform: scale(0.7);
+            }
+
+            .sub-title {
+                font-size: 10px;
+            }
+
+            .main-title {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <section class="birthday-screen">
+
+        <!-- Ngôi sao -->
+
+        <div class="star star-1">✦</div>
+        <div class="star star-2">✧</div>
+        <div class="star star-3">✦</div>
+        <div class="star star-4">✧</div>
+        <div class="star star-5">✧</div>
+        <div class="star star-6">✦</div>
+
+        <!-- Bóng bay -->
+
+        <div class="balloon balloon-1"></div>
+        <div class="balloon balloon-2"></div>
+        <div class="balloon balloon-3"></div>
+        <div class="balloon balloon-4"></div>
+
+        <!-- Nội dung -->
+
+        <div class="content">
+
+            <div class="sub-title">
+                A SPECIAL DAY FOR YOU
+            </div>
+
+            <!-- Hộp quà -->
+
+            <div class="gift">
+
+                <div class="gift-bow">
+                    <span class="bow-left"></span>
+                    <span class="bow-right"></span>
+                    <span class="bow-knot"></span>
+                </div>
+
+                <div class="gift-lid">
+                    <div class="lid-ribbon"></div>
+                </div>
+
+                <div class="gift-body">
+                    <div class="body-ribbon"></div>
+                </div>
+
+                <div class="gift-tag">♡</div>
+
+            </div>
+
+            <h1 class="main-title">
+                Một món quà dành cho anh ♡
+            </h1>
+
+            <p class="description">
+                Hôm nay là một ngày thật đặc biệt.
+                <br>
+                Em có một bất ngờ dành cho anh...
+            </p>
+
+            <button class="open-button" onclick="openGift()">
+                Mở món quà của anh ♡
+            </button>
+
+            <p class="footer-text">
+                MADE WITH LOVE ♡
+            </p>
+
+        </div>
+
+    </section>
+
+    <script>
+        function openGift() {
+            window.location.href = "cake.html";
+        }
+    </script>
+
+</body>
+</html>
