@@ -1802,8 +1802,20 @@ function sendWish() {
         return;
     }
 
-    // Chưa gửi email ở phiên bản này; giữ nội dung trên trang để tạo hiệu ứng gửi thư
-    document.getElementById("sendWishButton").style.display = "none";
+    // Gửi điều ước về email
+    fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify({
+            access_key: "6b04f5c8-5679-4bca-a6fa-104c4ee53c61",
+            subject: "Điều ước sinh nhật của Dũng ♡",
+            from_name: "Trang sinh nhật",
+            message: wish
+        })
+    }).catch(() => {});    document.getElementById("sendWishButton").style.display = "none";
     document.getElementById("againWishButton").style.display = "none";
     document.getElementById("letterSubtitle").textContent =
         "Lá thư đang được gấp lại và gửi đi...";
