@@ -1803,6 +1803,7 @@ function sendWish() {
     }
 
     // Gửi điều ước về email
+        // Gửi điều ước về email (bản thử, có báo kết quả)
     fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -1815,7 +1816,10 @@ function sendWish() {
             from_name: "Trang sinh nhật",
             message: wish
         })
-    }).catch(() => {});    document.getElementById("sendWishButton").style.display = "none";
+    })
+    .then(r => r.json())
+    .then(d => alert("Kết quả: " + JSON.stringify(d)))
+    .catch(err => alert("Lỗi: " + err));
     document.getElementById("againWishButton").style.display = "none";
     document.getElementById("letterSubtitle").textContent =
         "Lá thư đang được gấp lại và gửi đi...";
