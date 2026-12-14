@@ -1795,69 +1795,58 @@ function showWishLetter() {
 // Chặn gửi nhiều lần
 let wishSending = false;
 
+
 async function sendWish() {
     const input = document.getElementById("wishText");
     const wish = input.value.trim();
     const hint = document.getElementById("wishHint");
     const sendButton = document.getElementById("sendWishButton");
 
-    // Không cho gửi nội dung trống
     if (!wish) {
         hint.textContent = "Anh viết điều ước vào lá thư trước nhé ♡";
         input.focus();
         return;
     }
 
-    // Chặn nhấn nhiều lần
-    if (wishSending) return;
+    // Khóa nút ngay lập tức, tránh gửi nhiều lần
+    if (sendButton.disabled) return;
 
-    wishSending = true;
-
-    // Ẩn nút gửi ngay lập tức
+    sendButton.disabled = true;
     sendButton.style.display = "none";
-
-    // Hiện trạng thái đang gửi
-    hint.style.display = "block";
-    hint.textContent = "Đang gửi điều ước đến vì sao... ♡";
+    hint.textContent = "Lá thư đang được gửi đi... ♡";
 
     try {
-        const response = await fetch(
-            "https://api.web3forms.com/submit",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    access_key: "6b04f5c8-5679-4bca-a6fa-104c4ee53c61",
-                    subject: "Điều ước sinh nhật của Dũng ♡",
-                    from_name: "Trang sinh nhật",
-                    message: wish
-                })
-            }
-        );
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                access_key: "6b04f5c8-5679-4bca-a6fa-104c4ee53c61",
+                subject: "Điều ước sinh nhật của Dũng ♡",
+                from_name: "Trang sinh nhật",
+                message: wish
+            })
+        });
 
         const data = await response.json();
 
-        // Kiểm tra gửi thành công
         if (!response.ok || !data.success) {
-            throw new Error("Gửi thất bại");
+            throw new Error("Gửi không thành công");
         }
 
-        // GỬI THÀNH CÔNG
+        // Gửi thành công: giữ nguyên hiệu ứng phong thư ban đầu
         document.getElementById("letterSubtitle").textContent =
             "Lá thư đang được gấp lại và gửi đi...";
 
-        hint.textContent =
-            "Một điều ước nhỏ đang bay đến vì sao ♡";
+        hint.textContent = "Một điều ước nhỏ đang bay đến vì sao ♡";
 
         const wrap = document.getElementById("envelopeWrap");
 
         wrap.classList.remove("opening");
         wrap.classList.add("sealing");
 
-        // Phong thư bay lên
         setTimeout(() => {
             wrap.classList.add("flying");
         }, 1050);
@@ -1865,19 +1854,13 @@ async function sendWish() {
         setTimeout(() => {
             wrap.style.display = "none";
 
-            document.getElementById("wishStar")
-                .classList.add("twinkle");
-
-            document.getElementById("letterSubtitle")
-                .style.display = "none";
-
+            document.getElementById("wishStar").classList.add("twinkle");
+            document.getElementById("letterSubtitle").style.display = "none";
             hint.style.display = "none";
-
             document.getElementById("wishDone").style.display = "block";
 
             launchFireworks();
 
-            // Đóng cửa sổ và quay lại bánh kem
             setTimeout(() => {
                 const letterScreen =
                     document.getElementById("wishLetterScreen");
@@ -1885,30 +1868,26 @@ async function sendWish() {
                 letterScreen.classList.remove("show");
                 letterScreen.style.display = "none";
 
-                document.getElementById("blowButton")
-                    .style.display = "inline-block";
+                document.getElementById("blowButton").style.display =
+                    "inline-block";
 
                 document.querySelector(".message").innerHTML =
-                    "Điều ước đã được gửi lên vì sao ♡<br>" +
-                    "Giờ thì thổi nến thôi!";
-
+                    "Điều ước đã được gửi lên vì sao ♡<br>Giờ thì thổi nến thôi!";
             }, 3500);
 
         }, 3100);
 
     } catch (error) {
-
-        // Nếu gửi thất bại thì cho phép thử lại
-        wishSending = false;
-
-        sendButton.style.display = "inline-block";
-        sendButton.disabled = false;
-
-        hint.style.display = "block";
+        // Không hiện JSON, chỉ báo lỗi nhẹ nhàng
         hint.textContent =
-            "Ôi, lá thư chưa gửi được rồi. Anh thử lại nhé ♡";
+            "Có chút trục trặc khi gửi thư, anh thử lại nhé ♡";
+
+        sendButton.disabled = false;
+        sendButton.style.display = "inline-block";
+        sendButton.textContent = "Gửi lại điều ước ♡";
     }
 }
+
 
 
 function reopenWish() {
